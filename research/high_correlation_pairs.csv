@@ -1,0 +1,4 @@
+feature_1,feature_2,spearman_r
+current_address_months_count,prev_address_missing,0.6828
+bank_branch_count_8w,bank_history_missing,-0.6517
+credit_risk_score,proposed_credit_limit,0.6362

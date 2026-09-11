@@ -1,0 +1,63 @@
+{
+  "train_months": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "val_months": [
+    4,
+    5
+  ],
+  "test_months": [
+    6,
+    7
+  ],
+  "features": [
+    "income",
+    "name_email_similarity",
+    "prev_address_months_count",
+    "current_address_months_count",
+    "customer_age",
+    "days_since_request",
+    "intended_balcon_amount",
+    "zip_count_4w",
+    "velocity_6h",
+    "velocity_24h",
+    "velocity_4w",
+    "bank_branch_count_8w",
+    "date_of_birth_distinct_emails_4w",
+    "credit_risk_score",
+    "email_is_free",
+    "phone_home_valid",
+    "phone_mobile_valid",
+    "bank_months_count",
+    "has_other_cards",
+    "proposed_credit_limit",
+    "foreign_request",
+    "session_length_in_minutes",
+    "keep_alive_session",
+    "device_distinct_emails_8w",
+    "prev_address_missing",
+    "bank_history_missing",
+    "device_email_history_missing",
+    "payment_type_enc",
+    "employment_status_enc",
+    "housing_status_enc",
+    "source_enc",
+    "device_os_enc"
+  ],
+  "target": "fraud_bool",
+  "n_train": 547975,
+  "n_val": 247014,
+  "n_test": 205011,
+  "fraud_train": 5288,
+  "fraud_val": 2863,
+  "fraud_test": 2878,
+  "nan_imputation": {
+    "prev_address_months_count": 32.0,
+    "bank_months_count": 15.0,
+    "device_distinct_emails_8w": 1.0
+  },
+  "categorical_encodings": "research/categorical_encodings.json"
+}

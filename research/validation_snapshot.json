@@ -1,0 +1,25 @@
+{
+  "shape_rows": 1000000,
+  "shape_cols": 32,
+  "target_exists": true,
+  "target_unique": [
+    0,
+    1
+  ],
+  "target_nulls": 0,
+  "total_missing": 0,
+  "duplicate_rows": 0,
+  "zero_variance_cols": [
+    "device_fraud_count"
+  ],
+  "unexpected_negatives": {
+    "velocity_6h": 44
+  },
+  "sentinel_counts": {
+    "prev_address_months_count": 712920,
+    "bank_months_count": 253635,
+    "device_distinct_emails_8w": 359
+  },
+  "intended_balcon_negatives": 742523,
+  "intended_balcon_neg_pct": 74.25
+}

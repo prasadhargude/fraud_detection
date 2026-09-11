@@ -1,0 +1,33 @@
+feature,effect_size,p_value,type,test,effect_measure,direction,p_adjusted,significant,abs_effect,effect_class,rank
+customer_age,-0.32457,0.0,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.32457,Large,1
+credit_risk_score,-0.30461,1.8938593577218675e-291,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.30461,Large,2
+current_address_months_count,-0.28139,4.950071653656158e-249,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.28139,Medium,3
+proposed_credit_limit,-0.26226,1.460712737277306e-278,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.26226,Medium,4
+income,-0.26004,2.7177782107807615e-217,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.26004,Medium,5
+date_of_birth_distinct_emails_4w,0.25953,7.481167261856558e-213,Numerical,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.25953,Medium,6
+keep_alive_session,0.2352,5.940593182956522e-236,Binary,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.2352,Medium,7
+prev_address_missing,-0.22913,1.005042983903691e-264,Binary,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.22913,Medium,8
+name_email_similarity,0.19061,2.268482343239477e-115,Numerical,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.19061,Small,9
+bank_branch_count_8w,0.15967,4.095667456789904e-82,Numerical,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.15967,Small,10
+phone_home_valid,0.13215,1.0933003965690445e-79,Binary,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.13215,Small,11
+has_other_cards,0.12941,6.10709849463355e-112,Binary,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.12941,Small,12
+email_is_free,-0.12374,6.759747152137652e-67,Binary,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.12374,Small,13
+bank_history_missing,-0.11654,8.868105405504787e-76,Binary,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.11654,Small,14
+housing_status,0.10433,0.0,Categorical,Chi-square,Cramér's V,,0.0,True,0.10433,Medium,15
+intended_balcon_amount,0.10154,4.927909718135447e-34,Numerical,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.10154,Small,16
+bank_months_count,-0.09185,3.158331005756046e-29,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.09185,Negligible,17
+device_distinct_emails_8w,-0.07832,1.0894250397546916e-139,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.07832,Negligible,18
+device_os,0.07627,0.0,Categorical,Chi-square,Cramér's V,,0.0,True,0.07627,Small,19
+days_since_request,0.07133,1.306404975600588e-17,Numerical,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.07133,Negligible,20
+velocity_6h,0.06181,1.3215674245470837e-13,Numerical,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.06181,Negligible,21
+phone_mobile_valid,0.06052,8.99938350062095e-37,Binary,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.0,True,0.06052,Negligible,22
+zip_count_4w,-0.05675,1.0663308941329077e-11,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.05675,Negligible,23
+employment_status,0.03893,3.8547004077422236e-176,Categorical,Chi-square,Cramér's V,,0.0,True,0.03893,Negligible,24
+payment_type,0.03474,7.523151457833317e-142,Categorical,Chi-square,Cramér's V,,0.0,True,0.03474,Negligible,25
+velocity_24h,0.03047,0.0002625199547912635,Numerical,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.00031113,True,0.03047,Negligible,26
+foreign_request,-0.02686,1.065964445314673e-29,Binary,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.0,True,0.02686,Negligible,27
+session_length_in_minutes,-0.02182,0.008945730815111255,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.00954211,True,0.02182,Negligible,28
+prev_address_months_count,-0.01818,0.006459803111991108,Numerical,Mann-Whitney U,Rank-biserial r,Fraud LOWER,0.00738263,True,0.01818,Negligible,29
+velocity_4w,-0.00826,0.3224867370060559,Numerical,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.33288953,False,0.00826,Negligible,30
+source,0.00361,0.00760376726918861,Categorical,Chi-square,Cramér's V,,0.00839036,True,0.00361,Negligible,31
+device_email_history_missing,-0.00015,0.6247908669503659,Binary,Mann-Whitney U,Rank-biserial r,Fraud HIGHER,0.62479087,False,0.00015,Negligible,32

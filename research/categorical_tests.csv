@@ -1,0 +1,6 @@
+feature,effect_size,p_value,type,test,effect_measure,p_adjusted,significant,effect_class
+housing_status,0.10433,0.0,Categorical,Chi-square,Cramér's V,0.0,True,Medium
+device_os,0.07627,0.0,Categorical,Chi-square,Cramér's V,0.0,True,Small
+employment_status,0.03893,3.8547004077422236e-176,Categorical,Chi-square,Cramér's V,0.0,True,Negligible
+payment_type,0.03474,7.523151457833317e-142,Categorical,Chi-square,Cramér's V,0.0,True,Negligible
+source,0.00361,0.00760376726918861,Categorical,Chi-square,Cramér's V,0.00839036,True,Negligible
