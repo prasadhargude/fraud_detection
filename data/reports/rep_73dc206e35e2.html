@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 5 System Readiness Dossier - rep_73dc206e35e2</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --primary: #38bdf8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 30px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-size: 26px;
+        }
+        h2 {
+            color: #e2e8f0;
+            font-size: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+        h3 {
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-top: 20px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .stat-box {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+        .stat-value.danger { color: var(--danger); }
+        .stat-value.warning { color: var(--warning); }
+        .stat-value.success { color: var(--success); }
+        .stat-value.primary { color: var(--primary); }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+        .data-table th, .data-table td {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        .data-table th {
+            background: #0f172a;
+            color: var(--text-dim);
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+        .badge.warning { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid #f59e0b; }
+        .badge.success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+        .cm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-width: 400px;
+            margin: 16px 0;
+        }
+        .cm-box {
+            padding: 16px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid var(--border);
+            font-size: 14px;
+        }
+        .cm-box.green { background: rgba(16, 185, 129, 0.1); color: #34d399; }
+        .cm-box.orange { background: rgba(245, 158, 11, 0.1); color: #fbbf24; }
+        .cm-box.red { background: rgba(239, 68, 68, 0.1); color: #f87171; }
+        .caveat-box {
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 4px solid var(--warning);
+            padding: 16px;
+            font-size: 13px;
+            color: #fde68a;
+            margin-top: 24px;
+            border-radius: 0 4px 4px 0;
+        }
+        @media print {
+            body { background: #fff; color: #000; padding: 10px; }
+            .card { border: 1px solid #ccc; background: #fff; color: #000; page-break-inside: avoid; }
+            .stat-box { border: 1px solid #ccc; background: #fafafa; color: #000; }
+            .data-table th { background: #f0f0f0; color: #000; }
+            .data-table th, .data-table td { border: 1px solid #ccc; color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Phase 5 System Readiness Dossier</h1>
+            <div class="meta-grid">
+                <div><strong>Report ID:</strong> <code>rep_73dc206e35e2</code></div>
+                <div><strong>Generated At:</strong> 2026-10-29 21:48:51 UTC</div>
+                <div><strong>System:</strong> Fraud Intelligence Platform v1.0 (Phase 3)</div>
+            </div>
+        </header>
+
+        <!-- 1. Dataset Provenance -->
+        <section class="card">
+            <h2>1. Dataset Ingestion & Integrity Provenance</h2>
+            <div class="meta-grid">
+                <div><strong>Dataset ID:</strong> ds_3d58b4a144ff</div>
+                <div><strong>Source Filename:</strong> test_synthetic_sample.csv</div>
+                <div><strong>File Size:</strong> 807,997 bytes</div>
+                <div><strong>Total Ingested Rows:</strong> 5,500</div>
+                <div><strong>Total Columns:</strong> 31</div>
+                <div><strong>SHA-256 Checksum:</strong> <br><code>ca55647adf066a2daa863ba7b7a6bb338c05e26352a2b8c5e666f04ac04d04d4</code></div>
+            </div>
+        </section>
+
+        <!-- 2. Model & Decision Configuration -->
+        <section class="card">
+            <h2>2. Model Architecture & Decision Parameters</h2>
+            <div class="meta-grid">
+                <div><strong>Active Model:</strong> <code>calibrated_model</code></div>
+                <div><strong>Score Semantics:</strong> Calibrated Posterior Fraud Probability [0.0, 1.0]</div>
+                <div><strong>Input Feature Schema:</strong> 22 Verified Features (Locked Schema)</div>
+                <div><strong>Decision Rule:</strong> Score &ge; 0.60 &rarr; FRAUD | Score &le; 0.40 &rarr; REAL | (0.40, 0.60) &rarr; UNCERTAIN</div>
+            </div>
+        </section>
+
+        <!-- 3. Operational Scoring Breakdown -->
+        <section class="card">
+            <h2>3. Batch Scoring Operational Summary</h2>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div>Total Transactions Scored</div>
+                    <div class="stat-value primary">5,500</div>
+                </div>
+                <div class="stat-box">
+                    <div>Classified REAL</div>
+                    <div class="stat-value success">3,719</div>
+                </div>
+                <div class="stat-box">
+                    <div>Classified UNCERTAIN</div>
+                    <div class="stat-value warning">98</div>
+                </div>
+                <div class="stat-box">
+                    <div>Classified FRAUD</div>
+                    <div class="stat-value danger">1,683</div>
+                </div>
+                <div class="stat-box">
+                    <div>Total Transaction Volume</div>
+                    <div class="stat-value primary">$1,858,618.82</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Offline Model Evaluation (If available) -->
+        
+            <section class="card">
+                <h2>4. Offline Model Evaluation & Calibration</h2>
+                <div class="meta-grid">
+                    <div><strong>Evaluation ID:</strong> eval_8a4a4c13f661</div>
+                    <div><strong>Decision Threshold:</strong> 0.6</div>
+                    <div><strong>Provenance:</strong> <span class="badge warning">unverified_synthetic</span></div>
+                </div>
+
+                <h3>Classification Performance Metrics</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Metric</th><th>Score</th><th>Metric</th><th>Score</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Accuracy</strong></td><td>0.9524</td>
+                            <td><strong>Balanced Accuracy</strong></td><td>0.9584</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Precision</strong></td><td>0.8699</td>
+                            <td><strong>Recall / Sensitivity</strong></td><td>0.9715</td>
+                        </tr>
+                        <tr>
+                            <td><strong>F1 Score</strong></td><td><strong>0.9179</strong></td>
+                            <td><strong>Specificity</strong></td><td>0.9452</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROC-AUC</strong></td><td>0.9929</td>
+                            <td><strong>PR-AUC / Avg Precision</strong></td><td>0.9812</td>
+                        </tr>
+                        <tr>
+                            <td><strong>False Positive Rate</strong></td><td>0.0548</td>
+                            <td><strong>Matthews Corr (MCC)</strong></td><td>0.8871</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Confusion Matrix</h3>
+                <div class="cm-grid">
+                    <div class="cm-box green"><strong>True Negatives (TN)</strong><br>3774</div>
+                    <div class="cm-box orange"><strong>False Positives (FP)</strong><br>219</div>
+                    <div class="cm-box orange"><strong>False Negatives (FN)</strong><br>43</div>
+                    <div class="cm-box red"><strong>True Positives (TP)</strong><br>1464</div>
+                </div>
+
+                <h3>Reliability & Calibration Deciles</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Probability Bin</th><th>Count</th><th>Mean Predicted Prob</th><th>Empirical Fraud Rate</th></tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>[0.0, 0.1)</td>
+                    <td>3350</td>
+                    <td>0.0525</td>
+                    <td>0.0006</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.1, 0.2)</td>
+                    <td>188</td>
+                    <td>0.1368</td>
+                    <td>0.0532</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.2, 0.3)</td>
+                    <td>96</td>
+                    <td>0.2530</td>
+                    <td>0.0833</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.3, 0.4)</td>
+                    <td>85</td>
+                    <td>0.3417</td>
+                    <td>0.0824</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.4, 0.5)</td>
+                    <td>48</td>
+                    <td>0.4456</td>
+                    <td>0.1667</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.5, 0.6)</td>
+                    <td>50</td>
+                    <td>0.5475</td>
+                    <td>0.1600</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.6, 0.7)</td>
+                    <td>31</td>
+                    <td>0.6606</td>
+                    <td>0.2258</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.7, 0.8)</td>
+                    <td>35</td>
+                    <td>0.7611</td>
+                    <td>0.3143</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.8, 0.9)</td>
+                    <td>39</td>
+                    <td>0.8638</td>
+                    <td>0.3590</td>
+                </tr>
+                
+                <tr>
+                    <td>[0.9, 1.0)</td>
+                    <td>1578</td>
+                    <td>0.9565</td>
+                    <td>0.9075</td>
+                </tr>
+                
+                    </tbody>
+                </table>
+            </section>
+            
+
+        <!-- 5. Top High-Risk Transactions -->
+        <section class="card">
+            <h2>5. High-Risk Transaction Forensic Drilldown (Sample)</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Account ID</th>
+                        <th>Merchant ID</th>
+                        <th>Amount</th>
+                        <th>Score</th>
+                        <th>Risk Tier</th>
+                        <th>Country / Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr>
+                <td><code>SYNTH_0000557</code></td>
+                <td>ACC_00020</td>
+                <td>MER_0063</td>
+                <td>$1,138.63</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>FR / restaurant</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0000844</code></td>
+                <td>ACC_00065</td>
+                <td>MER_0146</td>
+                <td>$1,290.34</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>IN / gaming</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0000229</code></td>
+                <td>ACC_00109</td>
+                <td>MER_0108</td>
+                <td>$209.38</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>FR / electronics</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0001027</code></td>
+                <td>ACC_00211</td>
+                <td>MER_0029</td>
+                <td>$951.67</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>FR / restaurant</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0000868</code></td>
+                <td>ACC_00253</td>
+                <td>MER_0027</td>
+                <td>$1,102.74</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>FR / crypto</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0000508</code></td>
+                <td>ACC_00259</td>
+                <td>MER_0020</td>
+                <td>$1,479.81</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>NG / electronics</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0001107</code></td>
+                <td>ACC_00121</td>
+                <td>MER_0027</td>
+                <td>$94.88</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>NG / atm</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0001125</code></td>
+                <td>ACC_00125</td>
+                <td>MER_0144</td>
+                <td>$3,850.64</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>SG / crypto</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0000581</code></td>
+                <td>ACC_00153</td>
+                <td>MER_0023</td>
+                <td>$657.95</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>AE / gaming</td>
+            </tr>
+            
+            <tr>
+                <td><code>SYNTH_0000543</code></td>
+                <td>ACC_00288</td>
+                <td>MER_0130</td>
+                <td>$799.03</td>
+                <td><strong>1.0000</strong></td>
+                <td><span class="badge danger">very_high</span></td>
+                <td>SG / crypto</td>
+            </tr>
+            
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 6. Regulatory & Synthetic Disclosures -->
+        <div class="caveat-box">
+            <strong>REGULATORY AND METHODOLOGICAL AUDIT DISCLOSURES:</strong>
+            <ul>
+                <li><strong>Synthetic Data Disclosure:</strong> Test datasets containing synthetic transactions illustrate algorithmic scoring and do not reflect audited financial institution loss metrics.</li>
+                <li><strong>Non-Causal Feature Attributions:</strong> Feature contributions computed via TreeSHAP explain statistical model mechanics and do NOT constitute causal proof of fraudulent intent.</li>
+                <li><strong>Graph Topology Signals:</strong> Account-merchant bipartite graph structures are exploratory topological associations and do not represent verified criminal syndicates without corroborated human investigator confirmation.</li>
+                <li><strong>Reproducibility:</strong> All metrics, threshold sweeps, and predictions are cryptographically linked to dataset SHA-256 checksum <code>ca55647adf066a2d...</code>.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+txn_id,account_id,merchant_id,amount,hour,country,category,velocity_1h,velocity_24h,avg_txn_amount,amount_deviation,distinct_merchants_7d,foreign_txn,card_present,declined_prev_3,new_device,ip_country_match,time_since_last_txn_sec,acc_out_degree,mer_in_degree,shared_neighbors,pagerank_score,community_id,neighborhood_fraud_ratio,flagged_in_fraud_ring,model_id,model_score,model_decision,model_risk_tier,scored_at
+TXN_000,ACC_0,MER_0,20.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.039579,REAL,very_low,2026-10-29T19:24:14.198909+00:00
+TXN_001,ACC_1,MER_1,25.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.039579,REAL,very_low,2026-10-29T19:24:14.198909+00:00
+TXN_002,ACC_2,MER_2,30.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.039579,REAL,very_low,2026-10-29T19:24:14.198909+00:00
+TXN_003,ACC_3,MER_0,35.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.041207,REAL,very_low,2026-10-29T19:24:14.198909+00:00
+TXN_004,ACC_4,MER_1,40.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.039579,REAL,very_low,2026-10-29T19:24:14.198909+00:00
+TXN_005,ACC_5,MER_2,45.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.039579,REAL,very_low,2026-10-29T19:24:14.255820+00:00
+TXN_006,ACC_6,MER_0,50.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.039579,REAL,very_low,2026-10-29T19:24:14.255820+00:00
+TXN_007,ACC_7,MER_1,55.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.041207,REAL,very_low,2026-10-29T19:24:14.255820+00:00
+TXN_008,ACC_8,MER_2,60.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.041207,REAL,very_low,2026-10-29T19:24:14.255820+00:00
+TXN_009,ACC_9,MER_0,65.0,14,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,calibrated_model,0.041207,REAL,very_low,2026-10-29T19:24:14.255820+00:00

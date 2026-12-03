@@ -1,0 +1,62 @@
+{
+  "WF-1": {
+    "name": "App Startup & Model Info",
+    "status": "PASS",
+    "details": "Active model: calibrated_model, 22 features, latency: 16.5ms"
+  },
+  "WF-2": {
+    "name": "Single-Transaction Inference",
+    "status": "PASS",
+    "details": "Valid scored 0.1948 (REAL, very_low) in 68.5ms; Invalid rejected with HTTP 422"
+  },
+  "WF-3": {
+    "name": "Batch Prediction (10 rows)",
+    "status": "PASS",
+    "details": "Scored 10 items in 42.9ms (4.29ms/item)"
+  },
+  "WF-4": {
+    "name": "Replay Lifecycle Controls",
+    "status": "PASS",
+    "details": "Step, Start, Pause, Resume, Stop verified. State: STOPPED, Processed: 20"
+  },
+  "WF-5": {
+    "name": "WebSocket Streaming",
+    "status": "PASS",
+    "details": "Received 1 event via WebSocket: INITIAL_SNAPSHOT"
+  },
+  "WF-6": {
+    "name": "Dataset Upload & Preflight",
+    "status": "PASS",
+    "details": "Dataset ID: ds_3d58b4a144ff, Rows: 5500, SHA256: ca55647adf06..."
+  },
+  "WF-7": {
+    "name": "Batch Scoring & CSV Export",
+    "status": "PASS",
+    "details": "Job job_7f5c5f702dc2 completed: 5500/5500 rows, Scored CSV size: 1,216,306 bytes"
+  },
+  "WF-8": {
+    "name": "Alert Review & Case Lifecycle",
+    "status": "PASS",
+    "details": "Alert ALT_EB64119371DF transitioned to INVESTIGATING by AuditAgent"
+  },
+  "WF-9": {
+    "name": "Offline Model Evaluation",
+    "status": "PASS",
+    "details": "Eval ID: eval_8a4a4c13f661, ROC-AUC: 0.9929, PR-AUC: 0.9812, F1: 0.9179"
+  },
+  "WF-10": {
+    "name": "Explainability & Graph Exploration",
+    "status": "PASS",
+    "details": "TreeSHAP contributions: 22, Graph: 450 nodes, 5060 edges"
+  },
+  "WF-11": {
+    "name": "HTML Audit Report Generation & Download",
+    "status": "PASS",
+    "details": "Report rep_73dc206e35e2 generated and downloaded (18,650 bytes HTML)"
+  },
+  "WF-12": {
+    "name": "System Health & Model Metadata",
+    "status": "PASS",
+    "details": "Verified /health and /model-info payloads"
+  }
+}

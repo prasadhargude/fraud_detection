@@ -2,9 +2,15 @@ import shap
 import pandas as pd
 import numpy as np
 import joblib
+from pathlib import Path
 
 class FraudExplainer:
-    def __init__(self, model_path='PHASE3_FINAL/final_model.joblib'):
+    def __init__(self, model_path=None):
+        if model_path is None:
+            project_root = Path(__file__).resolve().parent.parent
+            model_path = project_root / 'PHASE3_FINAL' / 'final_model.joblib'
+            if not model_path.exists():
+                model_path = Path('PHASE3_FINAL/final_model.joblib')
         self.model = joblib.load(model_path)
         # Using TreeExplainer which is exact and fast for LightGBM
         self.explainer = shap.TreeExplainer(self.model)

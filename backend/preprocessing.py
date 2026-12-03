@@ -4,7 +4,8 @@ import numpy as np
 from pathlib import Path
 
 # Paths to frozen artifacts
-PHASE3_DIR = Path('PHASE3_FINAL')
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PHASE3_DIR = PROJECT_ROOT / 'PHASE3_FINAL' if (PROJECT_ROOT / 'PHASE3_FINAL').exists() else Path('PHASE3_FINAL')
 ENCODING_PATH = PHASE3_DIR / 'categorical_encodings.json'
 IMPUTATION_PATH = PHASE3_DIR / 'imputation_values.json'
 METADATA_PATH = PHASE3_DIR / 'model_metadata.json'

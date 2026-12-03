@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test Report - rep_781de930565f</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --primary: #38bdf8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 30px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-size: 26px;
+        }
+        h2 {
+            color: #e2e8f0;
+            font-size: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+        h3 {
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-top: 20px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .stat-box {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+        .stat-value.danger { color: var(--danger); }
+        .stat-value.warning { color: var(--warning); }
+        .stat-value.success { color: var(--success); }
+        .stat-value.primary { color: var(--primary); }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+        .data-table th, .data-table td {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        .data-table th {
+            background: #0f172a;
+            color: var(--text-dim);
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+        .badge.warning { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid #f59e0b; }
+        .badge.success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+        .cm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-width: 400px;
+            margin: 16px 0;
+        }
+        .cm-box {
+            padding: 16px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid var(--border);
+            font-size: 14px;
+        }
+        .cm-box.green { background: rgba(16, 185, 129, 0.1); color: #34d399; }
+        .cm-box.orange { background: rgba(245, 158, 11, 0.1); color: #fbbf24; }
+        .cm-box.red { background: rgba(239, 68, 68, 0.1); color: #f87171; }
+        .caveat-box {
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 4px solid var(--warning);
+            padding: 16px;
+            font-size: 13px;
+            color: #fde68a;
+            margin-top: 24px;
+            border-radius: 0 4px 4px 0;
+        }
+        @media print {
+            body { background: #fff; color: #000; padding: 10px; }
+            .card { border: 1px solid #ccc; background: #fff; color: #000; page-break-inside: avoid; }
+            .stat-box { border: 1px solid #ccc; background: #fafafa; color: #000; }
+            .data-table th { background: #f0f0f0; color: #000; }
+            .data-table th, .data-table td { border: 1px solid #ccc; color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>API Test Report</h1>
+            <div class="meta-grid">
+                <div><strong>Report ID:</strong> <code>rep_781de930565f</code></div>
+                <div><strong>Generated At:</strong> 2026-10-29 19:22:41 UTC</div>
+                <div><strong>System:</strong> Fraud Intelligence Platform v1.0 (Phase 3)</div>
+            </div>
+        </header>
+
+        <!-- 1. Dataset Provenance -->
+        <section class="card">
+            <h2>1. Dataset Ingestion & Integrity Provenance</h2>
+            <div class="meta-grid">
+                <div><strong>Dataset ID:</strong> ds_7398673739b5</div>
+                <div><strong>Source Filename:</strong> api_test.csv</div>
+                <div><strong>File Size:</strong> 941 bytes</div>
+                <div><strong>Total Ingested Rows:</strong> 5</div>
+                <div><strong>Total Columns:</strong> 26</div>
+                <div><strong>SHA-256 Checksum:</strong> <br><code>c04ec16253012d81642c4c7950b44afe1921b941558f25df231733a4b4eb0fdf</code></div>
+            </div>
+        </section>
+
+        <!-- 2. Model & Decision Configuration -->
+        <section class="card">
+            <h2>2. Model Architecture & Decision Parameters</h2>
+            <div class="meta-grid">
+                <div><strong>Active Model:</strong> <code>calibrated_model</code></div>
+                <div><strong>Score Semantics:</strong> Calibrated Posterior Fraud Probability [0.0, 1.0]</div>
+                <div><strong>Input Feature Schema:</strong> 22 Verified Features (Locked Schema)</div>
+                <div><strong>Decision Rule:</strong> Score &ge; 0.60 &rarr; FRAUD | Score &le; 0.40 &rarr; REAL | (0.40, 0.60) &rarr; UNCERTAIN</div>
+            </div>
+        </section>
+
+        <!-- 3. Operational Scoring Breakdown -->
+        <section class="card">
+            <h2>3. Batch Scoring Operational Summary</h2>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div>Total Transactions Scored</div>
+                    <div class="stat-value primary">0</div>
+                </div>
+                <div class="stat-box">
+                    <div>Classified REAL</div>
+                    <div class="stat-value success">0</div>
+                </div>
+                <div class="stat-box">
+                    <div>Classified UNCERTAIN</div>
+                    <div class="stat-value warning">0</div>
+                </div>
+                <div class="stat-box">
+                    <div>Classified FRAUD</div>
+                    <div class="stat-value danger">0</div>
+                </div>
+                <div class="stat-box">
+                    <div>Total Transaction Volume</div>
+                    <div class="stat-value primary">$0.00</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Offline Model Evaluation (If available) -->
+        
+
+        <!-- 5. Top High-Risk Transactions -->
+        <section class="card">
+            <h2>5. High-Risk Transaction Forensic Drilldown (Sample)</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Account ID</th>
+                        <th>Merchant ID</th>
+                        <th>Amount</th>
+                        <th>Score</th>
+                        <th>Risk Tier</th>
+                        <th>Country / Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="7">No high-risk transactions detected.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 6. Regulatory & Synthetic Disclosures -->
+        <div class="caveat-box">
+            <strong>REGULATORY AND METHODOLOGICAL AUDIT DISCLOSURES:</strong>
+            <ul>
+                <li><strong>Synthetic Data Disclosure:</strong> Test datasets containing synthetic transactions illustrate algorithmic scoring and do not reflect audited financial institution loss metrics.</li>
+                <li><strong>Non-Causal Feature Attributions:</strong> Feature contributions computed via TreeSHAP explain statistical model mechanics and do NOT constitute causal proof of fraudulent intent.</li>
+                <li><strong>Graph Topology Signals:</strong> Account-merchant bipartite graph structures are exploratory topological associations and do not represent verified criminal syndicates without corroborated human investigator confirmation.</li>
+                <li><strong>Reproducibility:</strong> All metrics, threshold sweeps, and predictions are cryptographically linked to dataset SHA-256 checksum <code>c04ec16253012d81...</code>.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

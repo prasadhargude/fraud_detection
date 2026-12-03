@@ -1,0 +1,2 @@
+txn_id,account_id,merchant_id,amount,hour,country,category,velocity_1h,velocity_24h,avg_txn_amount,amount_deviation,distinct_merchants_7d,foreign_txn,card_present,declined_prev_3,new_device,ip_country_match,time_since_last_txn_sec,acc_out_degree,mer_in_degree,shared_neighbors,pagerank_score,community_id,neighborhood_fraud_ratio,flagged_in_fraud_ring
+TX_1,A1,M1,50.0,12,US,grocery,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5

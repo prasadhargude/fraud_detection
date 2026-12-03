@@ -1,0 +1,28 @@
+{
+  "single": {
+    "n_samples": 100,
+    "mean_ms": 23.93,
+    "p50_ms": 24.64,
+    "p95_ms": 27.74,
+    "p99_ms": 28.82,
+    "min_ms": 17.15,
+    "max_ms": 32.0
+  },
+  "batch": {
+    "batch_10": {
+      "total_mean_ms": 32.71,
+      "per_item_ms": 3.27,
+      "throughput_items_per_sec": 305.7
+    },
+    "batch_50": {
+      "total_mean_ms": 33.75,
+      "per_item_ms": 0.68,
+      "throughput_items_per_sec": 1481.5
+    },
+    "batch_100": {
+      "total_mean_ms": 36.59,
+      "per_item_ms": 0.37,
+      "throughput_items_per_sec": 2732.8
+    }
+  }
+}

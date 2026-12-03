@@ -1,0 +1,3 @@
+txn_id,account_id,merchant_id,amount,hour,country,category,velocity_1h,velocity_24h,avg_txn_amount,amount_deviation,distinct_merchants_7d,foreign_txn,card_present,declined_prev_3,new_device,ip_country_match,time_since_last_txn_sec,acc_out_degree,mer_in_degree,shared_neighbors,pagerank_score,community_id,neighborhood_fraud_ratio,flagged_in_fraud_ring
+DUP_ID,ACC1,MER1,50.0,10,US,grocery,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+DUP_ID,ACC2,MER2,75.0,11,US,grocery,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

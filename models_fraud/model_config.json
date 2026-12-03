@@ -1,0 +1,6 @@
+{
+  "fraud_threshold": 0.6,
+  "real_threshold": 0.4,
+  "uncertainty_threshold": 0.5,
+  "alpha": 0.6
+}

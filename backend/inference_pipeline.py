@@ -9,7 +9,10 @@ class FraudPredictor:
         self.preprocessor = FraudPreprocessor()
         
         # 2. Load Frozen Phase 3 Model
-        model_path = Path('PHASE3_FINAL/final_model.joblib')
+        project_root = Path(__file__).resolve().parent.parent
+        model_path = project_root / 'PHASE3_FINAL' / 'final_model.joblib'
+        if not model_path.exists():
+            model_path = Path('PHASE3_FINAL/final_model.joblib')
         if not model_path.exists():
             raise FileNotFoundError(f"Frozen model not found at {model_path}. Ensure Phase 4.0 freeze completed.")
             

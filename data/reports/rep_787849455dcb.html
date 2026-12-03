@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SAR Case Dossier - rep_787849455dcb</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; padding: 30px; line-height: 1.5; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        h1 { color: #38bdf8; margin-top: 0; }
+        h2 { color: #e2e8f0; border-bottom: 1px solid #334155; padding-bottom: 6px; font-size: 18px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+        th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; }
+        th { background: #0f172a; color: #94a3b8; }
+        @media print { body { background: #fff; color: #000; } .card { background: #fff; border-color: #ccc; } th { background: #f0f0f0; color: #000; } th, td { border-color: #ccc; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>SAR Case Dossier</h1>
+        <div class="grid">
+            <div><strong>Report ID:</strong> <code>rep_787849455dcb</code></div>
+            <div><strong>Case Reference:</strong> <code>CASE-E34F0A6F</code></div>
+            <div><strong>Case ID:</strong> <code>CASE_E34F0A6FC0A9</code></div>
+            <div><strong>Status:</strong> CLOSED</div>
+            <div><strong>Priority:</strong> HIGH</div>
+            <div><strong>Assignee:</strong> director_ops</div>
+            <div><strong>Origin:</strong> MULTI_ALERT (al_inv_1)</div>
+            <div><strong>Disposition:</strong> REFERRED_TO_COMPLIANCE</div>
+            <div><strong>Generated At:</strong> 2026-12-03 16:02:15 UTC</div>
+        </div>
+        <p style="margin-top:12px;"><strong>Summary:</strong> Grouped two correlated high-risk alerts.
+[CONFIRMED_FRAUD by analyst_1]: Confirmed ring via shared merchant pattern.
+[CLOSED by director_ops]: Closed with SAR.</p>
+    </div>
+
+    <div class="card">
+        <h2>Linked Entities</h2>
+        <p><strong>Accounts:</strong> ACC_RING_1</p>
+        <p><strong>Merchants:</strong> MER_RING_1</p>
+        <p><strong>Graph Clusters:</strong> None</p>
+    </div>
+
+    <div class="card">
+        <h2>Linked Alerts (2)</h2>
+        <table>
+            <thead><tr><th>Alert ID</th><th>Severity</th><th>Score</th><th>Decision</th><th>Status</th></tr></thead>
+            <tbody><tr><td><code>al_inv_1</code></td><td>CRITICAL</td><td>0.9300</td><td>FRAUD</td><td>CLOSED</td></tr><tr><td><code>al_inv_2</code></td><td>HIGH</td><td>0.8800</td><td>FRAUD</td><td>CLOSED</td></tr></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Linked Transactions (2)</h2>
+        <table>
+            <thead><tr><th>Transaction ID</th><th>Account</th><th>Merchant</th><th>Amount</th><th>Score</th><th>Decision</th></tr></thead>
+            <tbody><tr><td><code>SYNTH_0003606</code></td><td>ACC_RING_1</td><td>MER_RING_1</td><td>$440.95</td><td>0.9300</td><td>FRAUD</td></tr><tr><td><code>SYNTH_0002604</code></td><td>ACC_RING_1</td><td>MER_RING_2</td><td>$1,038.44</td><td>0.8800</td><td>FRAUD</td></tr></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Investigator Notes</h2>
+        <ul><li><strong>lead_qa</strong> (2026-12-03T16:02:14.801831): Verified merchant settlement logs.</li><li><strong>analyst</strong> (2026-12-03T16:02:14.582204): Grouped two correlated high-risk alerts.</li></ul>
+    </div>
+
+    <div class="card">
+        <h2>Immutable Case Audit Timeline</h2>
+        <table>
+            <thead><tr><th>Timestamp</th><th>Action</th><th>Transition</th><th>Actor</th><th>Notes</th></tr></thead>
+            <tbody><tr><td>2026-12-03T16:02:14.584202</td><td>CASE_CREATED</td><td>NONE &rarr; OPEN</td><td>analyst</td><td>Case created from origin MULTI_ALERT</td></tr><tr><td>2026-12-03T16:02:14.684086</td><td>STATUS_CHANGE</td><td>OPEN &rarr; INVESTIGATING</td><td>analyst_1</td><td></td></tr><tr><td>2026-12-03T16:02:14.731524</td><td>STATUS_CHANGE</td><td>INVESTIGATING &rarr; CONFIRMED_FRAUD</td><td>analyst_1</td><td>Confirmed ring via shared merchant pattern.</td></tr><tr><td>2026-12-03T16:02:14.803828</td><td>NOTE</td><td>CONFIRMED_FRAUD &rarr; CONFIRMED_FRAUD</td><td>lead_qa</td><td>Verified merchant settlement logs.</td></tr><tr><td>2026-12-03T16:02:14.842146</td><td>EVIDENCE_LINKED</td><td>CONFIRMED_FRAUD &rarr; CONFIRMED_FRAUD</td><td>analyst_1</td><td>Linked MERCHANT evidence &#x27;MER_RING_2&#x27;</td></tr><tr><td>2026-12-03T16:02:14.886738</td><td>EVIDENCE_UNLINKED</td><td>CONFIRMED_FRAUD &rarr; CONFIRMED_FRAUD</td><td>analyst_1</td><td>Unlinked MERCHANT evidence &#x27;MER_RING_2&#x27;</td></tr><tr><td>2026-12-03T16:02:14.925907</td><td>PRIORITY_CHANGE</td><td>CRITICAL &rarr; HIGH</td><td>lead_qa</td><td>Priority updated from CRITICAL to HIGH</td></tr><tr><td>2026-12-03T16:02:14.925907</td><td>ASSIGNMENT</td><td>senior_investigator &rarr; director_ops</td><td>lead_qa</td><td>Assigned case to director_ops</td></tr><tr><td>2026-12-03T16:02:14.978907</td><td>STATUS_CHANGE</td><td>CONFIRMED_FRAUD &rarr; CLOSED</td><td>director_ops</td><td>Closed with SAR.</td></tr></tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

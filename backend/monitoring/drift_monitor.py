@@ -1,12 +1,19 @@
 import pandas as pd
 import numpy as np
+from pathlib import Path
 
 class DriftMonitor:
-    def __init__(self, reference_parquet: str = 'data/processed/train.parquet', bins: int = 10):
+    def __init__(self, reference_parquet: str = None, bins: int = 10):
         """
         Initializes the drift monitor by building the baseline distributions
         from the training set (Months 0-3).
         """
+        if reference_parquet is None:
+            project_root = Path(__file__).resolve().parent.parent.parent
+            ref_path = project_root / 'data' / 'processed' / 'train.parquet'
+            if not ref_path.exists():
+                ref_path = Path('data/processed/train.parquet')
+            reference_parquet = str(ref_path)
         self.bins = bins
         self.ref_data = pd.read_parquet(reference_parquet).drop(columns=['fraud_bool', 'month'])
         self.features = self.ref_data.columns.tolist()

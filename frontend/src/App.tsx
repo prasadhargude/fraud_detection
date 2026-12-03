@@ -1,44 +1,68 @@
-import { useState } from 'react';
-import { LayoutDashboard, FileSearch, Database, Activity, ScanSearch } from 'lucide-react';
-import { SingleCasePage } from './pages/SingleCasePage';
-import { BatchAnalysisPage } from './pages/BatchAnalysisPage';
-import { DatasetEvaluationPage } from './pages/DatasetEvaluationPage';
-import { DriftDashboardPage } from './pages/DriftDashboardPage';
+import { lazy, Suspense } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Shell } from './components/layout/Shell';
+import { ToastProvider } from './components/common/ToastProvider';
+import { CardSkeleton } from './components/common/Skeleton';
 
-function App() {
-  const [activeTab, setActiveTab] = useState('single');
+// Route-level code splitting for all 11 workstations
+const OverviewPage = lazy(() => import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage })));
+const LiveMonitorPage = lazy(() => import('./pages/LiveMonitorPage').then((m) => ({ default: m.LiveMonitorPage })));
+const TransactionsPage = lazy(() => import('./pages/TransactionsPage').then((m) => ({ default: m.TransactionsPage })));
+const AlertsCasesPage = lazy(() => import('./pages/AlertsCasesPage').then((m) => ({ default: m.AlertsCasesPage })));
+const DatasetUploadPage = lazy(() => import('./pages/DatasetUploadPage').then((m) => ({ default: m.DatasetUploadPage })));
+const BatchJobsPage = lazy(() => import('./pages/BatchJobsPage').then((m) => ({ default: m.BatchJobsPage })));
+const EvaluationPage = lazy(() => import('./pages/EvaluationPage').then((m) => ({ default: m.EvaluationPage })));
+const ExplainabilityPage = lazy(() => import('./pages/ExplainabilityPage').then((m) => ({ default: m.ExplainabilityPage })));
+const GraphExplorerPage = lazy(() => import('./pages/GraphExplorerPage').then((m) => ({ default: m.GraphExplorerPage })));
+const ReportsPage = lazy(() => import('./pages/ReportsPage').then((m) => ({ default: m.ReportsPage })));
+const SystemHealthPage = lazy(() => import('./pages/SystemHealthPage').then((m) => ({ default: m.SystemHealthPage })));
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: 1,
+      staleTime: 5000,
+    },
+  },
+});
+
+function PageLoadingFallback() {
   return (
-    <div className="layout">
-      <aside className="sidebar">
-        <h2>🛡️ AntiFraud Analytics</h2>
-        <div className="nav-links">
-          <a href="#" className={`nav-link ${activeTab === 'single' ? 'active' : ''}`} onClick={() => setActiveTab('single')}>
-            <ScanSearch size={20} />
-            Single Case
-          </a>
-          <a href="#" className={`nav-link ${activeTab === 'batch' ? 'active' : ''}`} onClick={() => setActiveTab('batch')}>
-            <Database size={20} />
-            Batch Analysis
-          </a>
-          <a href="#" className={`nav-link ${activeTab === 'evaluate' ? 'active' : ''}`} onClick={() => setActiveTab('evaluate')}>
-            <FileSearch size={20} />
-            Dataset Evaluation
-          </a>
-          <a href="#" className={`nav-link ${activeTab === 'drift' ? 'active' : ''}`} onClick={() => setActiveTab('drift')}>
-            <Activity size={20} />
-            Drift Monitoring
-          </a>
-        </div>
-      </aside>
-
-      <main className="main-content">
-        {activeTab === 'single' && <SingleCasePage />}
-        {activeTab === 'batch' && <BatchAnalysisPage />}
-        {activeTab === 'evaluate' && <DatasetEvaluationPage />}
-        {activeTab === 'drift' && <DriftDashboardPage />}
-      </main>
+    <div className="space-y-6">
+      <CardSkeleton count={4} />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ToastProvider>
+        <BrowserRouter>
+          <Shell>
+            <Suspense fallback={<PageLoadingFallback />}>
+              <Routes>
+                <Route path="/" element={<OverviewPage />} />
+                <Route path="/overview" element={<Navigate to="/" replace />} />
+                <Route path="/monitor" element={<LiveMonitorPage />} />
+                <Route path="/transactions" element={<TransactionsPage />} />
+                <Route path="/alerts" element={<AlertsCasesPage />} />
+                <Route path="/datasets" element={<DatasetUploadPage />} />
+                <Route path="/jobs" element={<BatchJobsPage />} />
+                <Route path="/evaluation" element={<EvaluationPage />} />
+                <Route path="/explain" element={<ExplainabilityPage />} />
+                <Route path="/graph" element={<GraphExplorerPage />} />
+                <Route path="/reports" element={<ReportsPage />} />
+                <Route path="/health" element={<SystemHealthPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </Shell>
+        </BrowserRouter>
+      </ToastProvider>
+    </QueryClientProvider>
   );
 }
 
